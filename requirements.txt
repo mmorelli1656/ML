@@ -3,7 +3,9 @@
 
 pandas>=2.2,<3.1
 numpy>=1.26,<3.0
+scipy>=1.11,<2.0          # feature_selection.py
 matplotlib>=3.8,<3.11
+seaborn>=0.13,<0.14       # performance_evaluator.py
 
 # Machine learning
 scikit-learn>=1.4,<1.9
@@ -19,7 +21,10 @@ tqdm>=4.66,<5.0
 
 # Optional: only needed if you pass a `balancer` (e.g. SMOTE) to
 # ParallelModelTrainer. Uncomment if you use one.
-imbalanced-learn>=0.12,<0.14
+imbalanced-learn>=0.14,<0.15   # 0.13 is incompatible with scikit-learn >= 1.7
+
+# Not included: torch (only needed by early_stopping.py). If needed:
+#   uv pip install torch
 
 # IDE integration: lets Spyder (installed in base) connect to this
 # environment's kernel. Not needed if you don't use Spyder.
